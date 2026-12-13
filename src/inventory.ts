@@ -3,7 +3,7 @@ import { Inventory } from "./types";
 
 // Consultar o estoque de um produto específico
 export async function getStock(productId: number): Promise<number> {
-    const query = `SELECT quantity FROM inventory WHERE product_id = 1$;`;
+    const query = `SELECT quantity FROM inventory WHERE product_id = $1;`;
 
     try {
         const result = await pool.query(query, [productId]);
