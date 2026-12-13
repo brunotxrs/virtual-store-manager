@@ -36,7 +36,7 @@ export async function listProduct(): Promise<Product[]> {
 
 // Buscar produto por ID
 export async function findProductByID(id:number): Promise<Product | null> {
-    const query = `SELECT * FROM products WHERE id = 1$;`;
+    const query = `SELECT * FROM products WHERE id = $1;`;
 
     try {
         const result = await pool.query(query, [id]);

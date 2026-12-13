@@ -42,7 +42,7 @@ export async function listClients(): Promise<Client[]> {
 
 // Buscar cliente por ID
 export async function findClientById(id:number): Promise<Client | null> {
-    const query = `SELECT * FROM clients WHERE id = 1$;`;
+    const query = `SELECT * FROM clients WHERE id = $1;`;
 
     try {
 
